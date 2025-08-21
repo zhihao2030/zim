@@ -125,17 +125,24 @@ const jumpUrl = {
   },
 };
 
+const titleList = {
+  'digital-tools': t('service.digitalTools.title'),
+  'cargo-services': t('service.cargoServices.title'),
+  'digital-solutions': t('service.digitalSolutions.title'),
+  'global-network': t('service.globalNetwork.title'),
+};
+
 const handleServiceClick = (service: string) => {
   console.log('点击服务卡片:', service);
   // 这里可以添加跳转逻辑
   if (appStore.lang === 'zh') {
     uni.navigateTo({
-      url: `/pages/common/webview/index?url=${encodeURIComponent(jumpUrl[appStore.lang][service])}`,
+      url: `/pages/common/webview/index?url=${encodeURIComponent(jumpUrl[appStore.lang][service as keyof typeof jumpUrl[typeof appStore.lang]])}&title=${titleList[service as keyof typeof titleList]}`,
     });
   }
   else {
     uni.navigateTo({
-      url: `/pages/common/webview/index?url=${encodeURIComponent(jumpUrl[appStore.lang][service])}`,
+      url: `/pages/common/webview/index?url=${encodeURIComponent(jumpUrl[appStore.lang][service as keyof typeof jumpUrl[typeof appStore.lang]])}&title=${titleList[service as keyof typeof titleList]}`,
     });
   }
 };
